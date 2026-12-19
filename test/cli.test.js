@@ -153,3 +153,17 @@ test("selftest proves status and bot list, and fails without orca", () => {
   assert.match(ok.stdout, /5 tools \(read-only\)/);
   assert.equal(cli(["selftest"], { ...env, ORCA_BIN: "/nonexistent/orca" }).status, 1);
 });
+
+test("package.json, server.json and the server agree on name and version", async () => {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const srv = JSON.parse(readFileSync(new URL("../server.json", import.meta.url), "utf8"));
+  const { VERSION } = await import("../src/rpc.js");
+  assert.equal(pkg.version, "0.1.0");
+  assert.equal(VERSION, pkg.version);
+  assert.equal(srv.version, pkg.version);
+  assert.equal(srv.packages[0].version, pkg.version);
+  assert.equal(srv.packages[0].identifier, pkg.name);
+  assert.equal(srv.name, pkg.mcpName);
+  for (const f of pkg.files) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
+  assert.ok(pkg.bin["orca-connect"]);
+});
