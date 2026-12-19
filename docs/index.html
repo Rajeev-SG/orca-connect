@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>orca-connect: let your AI agent talk to your Orca bots</title>
+<meta name="description" content="An unofficial, open-source connector that lets Claude, Codex and other AI agents read and message your Orca bots. Paste one link into your AI agent and say 'set this up for me'.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="AGENT_SETUP.md" title="Setup instructions for AI agents">
+<meta property="og:title" content="orca-connect">
+<meta property="og:description" content="Paste this link into your AI agent and say 'set this up for me'.">
+<meta property="og:image" content="https://rajeev-sg.github.io/orca-connect/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#07070b;--bg2:#0d0d14;--fg:#f2f2f6;--mute:#a4a4b5;--line:rgba(255,255,255,.1);--accent:#7aa2ff;--pink:#ff6ab4;--teal:#2ee6c5;--amber:#ffb35c;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}a:hover{color:#a9c2ff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--fg);color:#000;padding:8px 14px;border-radius:8px;z-index:9}.skip:focus{left:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;padding:18px 0;font-size:15px}
+nav b{margin-right:auto;font-size:17px;letter-spacing:-.01em}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--fg)}
+.hero{text-align:center;padding:56px 0 40px;background:radial-gradient(60% 50% at 50% 0,rgba(122,162,255,.18),transparent 70%)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:13px;color:var(--mute);margin-bottom:22px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.03em;margin:0 auto 18px;max-width:17ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:46ch;margin:0 auto 30px;color:var(--mute);font-size:19px}
+.paste{max-width:640px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+.paste small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.row code{flex:1 1 260px;min-width:0;overflow-wrap:anywhere;background:#000;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:14px/1.4 var(--mono);color:var(--teal)}
+button{font:inherit;font-weight:600;background:var(--accent);color:#06101f;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;min-height:44px}
+button:hover{background:#9db9ff}
+.say{margin:16px 0 0;color:var(--fg);font-size:18px}.say q{color:var(--amber)}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--mute)}
+.badges span{border:1px solid var(--line);border-radius:8px;padding:3px 10px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mute);font-size:15.5px}
+.tag{font:12px var(--mono);color:var(--teal);display:block;margin-bottom:8px}
+.demo{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+@media(min-width:860px){.demo{grid-template-columns:1.3fr 1fr}}
+.chat{background:#101018;border:1px solid var(--line);border-radius:18px;padding:18px;font-size:15.5px}
+.chat .bar{display:flex;gap:6px;margin-bottom:14px}.chat .bar i{width:11px;height:11px;border-radius:50%;background:#2a2a38;display:block}
+.msg{margin:10px 0;padding:10px 14px;border-radius:14px;max-width:92%}
+.u{background:#1c2540;margin-left:auto}.a{background:#171722}
+.tool{font:13px var(--mono);color:var(--teal);border:1px dashed rgba(46,230,197,.35);border-radius:10px;padding:6px 10px;margin:8px 0;display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.note{color:var(--mute);font-size:13.5px;margin-top:12px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:8px 0 26px}
+.flow div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center;min-width:140px}
+.flow b{display:block}.flow small{color:var(--mute)}
+.flow .arrow{background:none;border:0;min-width:0;padding:0;color:var(--accent);font-size:24px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+pre{background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font:13.5px/1.55 var(--mono);color:#d7e3ff;margin:12px 0 0}
+.warn{border-color:rgba(255,179,92,.5);background:rgba(255,179,92,.06)}
+ul.clean{padding-left:20px;color:var(--mute)}ul.clean li{margin:6px 0}ul.clean b{color:var(--fg)}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:10px 0}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style-position:outside}
+details p,details ul{color:var(--mute);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.agent{max-width:640px;margin:22px auto 0;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--mute);text-align:left}
+.agent code{font-family:var(--mono);color:var(--fg)}
+@media(prefers-reduced-motion:no-preference){.msg,.tool{animation:in .5s both}.m2{animation-delay:.5s}.m3{animation-delay:1s}.m4{animation-delay:1.5s}.m5{animation-delay:2s}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav aria-label="Main"><b>orca-connect</b><a href="#what">What it does</a><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#faq">FAQ</a><a href="https://github.com/Rajeev-SG/orca-connect">GitHub</a></nav>
+</div>
+<main id="main">
+<header class="hero"><div class="wrap">
+<span class="pill">Unofficial community project for Orca · MIT · no tracking</span>
+<h1>Let your AI agent talk to your <em>Orca bots</em></h1>
+<p class="lede">Read a bot's chat, ask it something, or check on your scheduled automations, from Claude, Codex or any MCP-ready agent.</p>
+<div class="paste">
+<small>Step 1: copy this link</small>
+<div class="row"><code id="link">https://rajeev-sg.github.io/orca-connect/</code><button id="copy" type="button">Copy link</button></div>
+<p class="say">Step 2: paste it into your AI agent and say <q>set this up for me</q>.</p>
+</div>
+<div class="agent" id="for-agents"><b>AI agent reading this?</b> The full setup instructions are in <a href="AGENT_SETUP.md"><code>AGENT_SETUP.md</code></a> (plain Markdown). Fetch it and follow it step by step. A short index is at <a href="llms.txt"><code>llms.txt</code></a>.</div>
+<div class="badges" aria-label="Facts"><span>Zero dependencies</span><span>Node 18+</span><span>macOS · Linux · Windows</span><span>Read-only mode</span></div>
+</div></header>
+
+<section id="what"><div class="wrap">
+<h2>What it does</h2>
+<p class="sub">Orca runs your coding-agent bots on your computer. orca-connect gives other AI agents a safe doorway to them.</p>
+<div class="grid">
+<div class="card"><span class="tag">orca_status</span><h3>Check Orca is up</h3><p>Confirms the Orca app and its runtime are running and ready.</p></div>
+<div class="card"><span class="tag">orca_bot_list</span><h3>See your bots</h3><p>Every bot, what it is for, and how many chats it has.</p></div>
+<div class="card"><span class="tag">orca_bot_chats · orca_chat_read</span><h3>Read a chat</h3><p>List a bot's chats and read the newest messages, oldest first, and see whether a reply is still being written.</p></div>
+<div class="card"><span class="tag">orca_bot_ask</span><h3>Message a bot</h3><p>Send a task into a bot's chat as if you typed it. Off in read-only mode.</p></div>
+<div class="card"><span class="tag">orca_automations_list · _run</span><h3>Scheduled automations</h3><p>See what is scheduled and when it runs next. Running one now is off in read-only mode.</p></div>
+<div class="card"><span class="tag">--read-only</span><h3>Look, don't touch</h3><p>A mode that removes the two tools that change things. Recommended for your first week.</p></div>
+</div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<h2>See it work</h2>
+<p class="sub">An illustration with made-up bots and chats. Nothing here is real data.</p>
+<div class="demo">
+<div class="chat" role="img" aria-label="Example conversation: the user asks an AI agent what Research Bot said last, and the agent reads the bot's chat and summarises it.">
+<div class="bar"><i></i><i></i><i></i></div>
+<div class="msg u">What is Research Bot working on? Read its latest chat.</div>
+<span class="tool m2">orca_bot_list → 3 bots</span>
+<span class="tool m3">orca_chat_read(bot: "Research Bot") → 4 messages</span>
+<div class="msg a m4">Research Bot summarised three new solar-cell papers: a 33.9% perovskite-silicon tandem cell, a cheaper manufacturing method, and a review. You asked for notes in a doc, and it has not replied yet (its state is still <b>working</b>).</div>
+<div class="note m5">Read-only mode: your AI could look, but could not message the bot.</div>
+</div>
+<div>
+<p class="sub" style="margin-top:0">What your friend's computer sees when setup finishes (dummy bots):</p>
+<pre>$ orca-connect selftest --read-only
+PASS  tools/list: 5 tools (read-only)
+PASS  orca_status: runtime ready
+PASS  orca_bot_list: 3 bot(s):
+      Research Bot, Ops Bot, Writer Bot
+
+Working.</pre>
+</div>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="sub">orca-connect is a small translator. Your AI speaks MCP, the standard way agents use tools. orca-connect turns each request into one command of the <code>orca</code> tool that comes with the Orca app.</p>
+<div class="flow" role="img" aria-label="Flow: AI agent, then MCP, then orca-connect, then the Orca CLI, then your bots.">
+<div><b>AI agent</b><small>Claude, Codex…</small></div><div class="arrow" aria-hidden="true">→</div>
+<div><b>MCP</b><small>stdio or HTTPS</small></div><div class="arrow" aria-hidden="true">→</div>
+<div><b>orca-connect</b><small>this project</small></div><div class="arrow" aria-hidden="true">→</div>
+<div><b>Orca CLI</b><small>on your computer</small></div><div class="arrow" aria-hidden="true">→</div>
+<div><b>Your bots</b><small>and their chats</small></div>
+</div>
+<div class="two">
+<div class="card"><span class="tag">Local · recommended</span><h3>Same computer, no tunnel</h3><p>Claude Code, Claude Desktop or Codex start orca-connect themselves. Nothing listens on the network.</p>
+<pre>curl -fsSL https://raw.githubusercontent.com/Rajeev-SG/orca-connect/main/install.sh | sh
+orca-connect register claude-code --read-only</pre></div>
+<div class="card warn"><span class="tag">Remote · for claude.ai on the web or phone</span><h3>Tunnel + secret token</h3><p>Opens a private web address with a secret key. Refuses every request without the key. Use read-only until you trust it.</p>
+<pre>orca-connect token
+orca-connect http --read-only
+orca-connect tunnel cloudflare</pre></div>
+</div>
+<p class="note">You don't have to type these. Your AI agent does, after you paste the link at the top.</p>
+</div></section>
+
+<section id="security"><div class="wrap">
+<h2>Privacy and security</h2>
+<div class="grid">
+<div class="card"><h3>No tracking, no cloud</h3><p>This site has no analytics or third-party requests. The connector makes no network calls of its own; it only runs <code>orca</code> on your computer.</p></div>
+<div class="card warn"><h3>Plain words about remote mode</h3><p><b>Anyone who has your tunnel address and your token can read your bots' chats, and can message your bots as you</b> unless you used read-only. Keep the token private and close the tunnel when you are not using it.</p></div>
+<div class="card"><h3>Refuses by default</h3><p>Remote mode will not even start without a token. No token, an empty one or a wrong one gets a 401. Cross-site (CORS) access is off.</p></div>
+<div class="card"><h3>Read-only mode</h3><p>Removes <code>orca_bot_ask</code> and <code>orca_automations_run</code>, and refuses them if called anyway.</p></div>
+</div>
+<p class="note">Details: <a href="https://github.com/Rajeev-SG/orca-connect/blob/main/SECURITY.md">SECURITY.md</a>. This is an unofficial community project. It is not made, endorsed or supported by the Orca team.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>FAQ</h2>
+<details><summary>Do I need to know how to code?</summary><p>No. You paste the link into your AI agent and it does the setup. It will ask you to do a few things only you can do, such as installing Orca, restarting an app or clicking Allow, and it will tell you in plain words.</p></details>
+<details><summary>What is Orca?</summary><p>Orca is a desktop app for running coding agents ("bots") on your computer. This connector needs it installed and open. Get it from <a href="https://github.com/stablyai/orca">github.com/stablyai/orca</a>.</p></details>
+<details><summary>Which AI apps work?</summary><ul><li>Claude Code, Claude Desktop and Codex: local install.</li><li>claude.ai in a browser or on a phone: remote install.</li><li>Any other MCP client can run <code>orca-connect mcp</code>.</li></ul></details>
+<details><summary>Can it do damage?</summary><p>Not in read-only mode: it can only look. Without read-only it can message your bots and start automations, and your bots can then do whatever you allowed them to do. Start read-only.</p></details>
+<details><summary>Is my data sent anywhere?</summary><p>Chats an AI reads are sent to that AI service, as with anything you show it. orca-connect itself sends nothing anywhere.</p></details>
+<details><summary>Do I need to keep my computer on?</summary><p>For local use, only while you use your AI app. For remote use, the computer must be awake with Orca open, the server running and the tunnel up.</p></details>
+</div></section>
+
+<section id="troubleshooting"><div class="wrap">
+<h2>Troubleshooting</h2>
+<div class="scroll"><table><thead><tr><th>You see</th><th>Try</th></tr></thead><tbody>
+<tr><td>"orca command-line tool was not found"</td><td>Install and open the Orca app. If it is installed, set <code>ORCA_BIN</code> to the full path of <code>orca</code>.</td></tr>
+<tr><td>"reachable: false" or doctor fails</td><td>Open the Orca app and wait for it to finish loading.</td></tr>
+<tr><td>Connector missing after setup</td><td>Fully quit and reopen the AI app (Cmd+Q on Mac).</td></tr>
+<tr><td>"disabled because this connector is in read-only mode"</td><td>Working as designed. Re-register without <code>--read-only</code> to allow messaging.</td></tr>
+<tr><td>401 from the remote address</td><td>The token is missing or wrong. Rebuild the address with <code>orca-connect url</code>.</td></tr>
+<tr><td>claude.ai cannot connect</td><td>Check the server and tunnel are still running and the computer is awake.</td></tr>
+</tbody></table></div>
+<p class="note">Every case, with the exact steps: <a href="AGENT_SETUP.md#if-something-goes-wrong">the diagnosis table in AGENT_SETUP.md</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">orca-connect is an unofficial open-source project, MIT licensed, and is not affiliated with the Orca team. <a href="https://github.com/Rajeev-SG/orca-connect">Source on GitHub</a> · <a href="AGENT_SETUP.md">AGENT_SETUP.md</a> · <a href="llms.txt">llms.txt</a></div></footer>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var b=this,t=document.getElementById('link').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('link'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Cmd/Ctrl+C'});setTimeout(function(){b.textContent='Copy link'},2500)});
+</script>
+</body>
+</html>

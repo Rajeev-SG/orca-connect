@@ -1,0 +1,15 @@
+{
+  "name": "orca-connect",
+  "version": "1.0.0",
+  "description": "Unofficial community MCP connector that lets AI agents (Claude, Codex...) talk to your Orca bots through the local Orca CLI.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "orca-connect": "bin/orca-connect.js" },
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "AGENT_SETUP.md", "llms.txt", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "node scripts/lint.mjs",
+    "review": "node scripts/lint.mjs && node --test test/"
+  }
+}

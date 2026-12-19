@@ -1,0 +1,10 @@
+# orca-connect
+
+> Unofficial, community-made connector that lets an AI agent talk to a person's own Orca bots (Orca is a desktop app for running coding agents). Local install needs no tunnel; an optional token-protected remote mode serves cloud Claude connectors. MIT licensed. Not affiliated with the Orca team.
+
+If a person gave you this link and asked you to "set this up for me", read the setup guide first and follow it step by step. It tells you what to run yourself and exactly what to say to the person for the few steps only they can do.
+
+- [AGENT_SETUP.md](https://rajeev-sg.github.io/orca-connect/AGENT_SETUP.md): step-by-step setup instructions for AI agents (start here)
+- [README](https://github.com/Rajeev-SG/orca-connect#readme): features, how it works, security, troubleshooting
+- [Install script](https://raw.githubusercontent.com/Rajeev-SG/orca-connect/main/install.sh): the one command that installs it
+- [Security notes](https://github.com/Rajeev-SG/orca-connect/blob/main/SECURITY.md): what the remote mode exposes and how it is protected
