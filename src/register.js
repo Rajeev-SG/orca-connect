@@ -56,5 +56,5 @@ export function register(client, { readOnly = false, print = false, env = proces
   if (!which(bin, env)) return { ok: false, message: `The \`${bin}\` command was not found. Run this yourself where ${bin} is installed:\n${shown}` };
   const r = spawnSync(bin, args, { encoding: "utf8", env });
   if (r.status !== 0) return { ok: false, message: `\`${bin} mcp add\` failed: ${(r.stderr || r.stdout || "").trim()}\nCommand was: ${shown}` };
-  return { ok: true, message: `Registered with ${client}. ${(r.stdout || "").trim()}`.trim() };
+  return { ok: true, message: `Registered with ${client}. ${(r.stdout || "").trim()}`.trim(), needsPerson: `Start a new ${client === "codex" ? "Codex" : "Claude Code"} session so it loads the connector.` };
 }

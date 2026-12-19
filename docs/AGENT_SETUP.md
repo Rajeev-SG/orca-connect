@@ -50,7 +50,7 @@ curl -fsSL https://raw.githubusercontent.com/Rajeev-SG/orca-connect/main/install
 
 This puts the connector in `~/.orca-connect`. It needs no admin rights and changes nothing else. If `curl | sh` is blocked in your environment, clone the repo and run `ORCA_CONNECT_SRC=<the clone> sh install.sh` instead.
 
-Below, `$OC` stands for `node $HOME/.orca-connect/app/bin/orca-connect.js`. Shell variables often do not survive between your commands, so write the full command out each time if yours do not.
+Below, `$OC` stands for `node $HOME/.orca-connect/app/bin/orca-connect.js`. Shell variables often do not survive between your commands, so write the full command out each time if yours do not. (`install` also adds a shortcut `~/.local/bin/orca-connect`, but it is not on PATH by default, so use the full command.)
 
 ## Step 3. Check it can see Orca
 
@@ -82,7 +82,7 @@ $OC register claude-desktop --read-only   # Claude Desktop app
 $OC register codex --read-only            # Codex CLI
 ```
 
-If you are not sure which apps they have, register the one you are running in. (If Claude Desktop is not installed yet, `register claude-desktop` still writes its settings file, but tell the person it only takes effect once they install and open Claude Desktop.) If you are an app that cannot run shell commands, use `--print` to get the exact text to add, and tell the person where to put it.
+If you are not sure which apps they have, register the one you are running in. (If Claude Desktop is not installed yet, `register claude-desktop` still writes its settings file, but tell the person it only takes effect once they install and open Claude Desktop.) If the `claude` or `codex` command is not installed, or you cannot run shell commands, use `--print` to get the exact text to add, and tell the person where to put it.
 
 Confirm it took: `claude mcp list` or `codex mcp list` should show `orca-connect`. The command prints `NEEDS THE PERSON` when the app must restart.
 
@@ -108,12 +108,12 @@ If you are still running in a session that already loaded the connector (you can
    ```sh
    $OC token
    ```
-2. Start the remote server in the background, **read-only** unless they asked otherwise:
+2. Start the remote server in the background (e.g. `nohup $OC http --read-only --port 4399 > /tmp/orca-connect.log 2>&1 &`, or in its own terminal tab), **read-only** unless they asked otherwise:
    ```sh
    $OC http --read-only --port 4399
    ```
    It refuses to start without a key, and it rejects any request that lacks the key.
-3. Open a tunnel (a public https address that points at the server). Pick the first that works:
+3. Open a tunnel the same way, in the background or a second tab, and read its address from the output (a public https address that points at the server). Pick the first that works:
    - **Cloudflare quick tunnel (no sign-in):** `$OC tunnel cloudflare` (needs `cloudflared`; on macOS `brew install cloudflared`). It prints `https://<random>.trycloudflare.com`. Keep it running. The address changes each time you restart it.
    - **Tailscale Funnel:** `$OC tunnel tailscale`. **PERSON** — if Tailscale asks to sign in or enable Funnel, say: *"A Tailscale page needs you to sign in and switch on 'Funnel'. I'll open it. Please click through, then tell me when you're done."*
 4. Get the connector address (this prints the key inside the address, so show it only to the person, never in a repo or log):
