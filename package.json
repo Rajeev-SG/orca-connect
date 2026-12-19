@@ -8,8 +8,8 @@
   "engines": { "node": ">=18" },
   "files": ["bin", "src", "AGENT_SETUP.md", "llms.txt", "LICENSE", "README.md"],
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "lint": "node scripts/lint.mjs",
-    "review": "node scripts/lint.mjs && node --test test/"
+    "review": "node scripts/lint.mjs && node --test test/*.test.js"
   }
 }
