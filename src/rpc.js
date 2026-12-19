@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
 import { visibleTools, callTool } from "./tools.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const SUPPORTED = ["2024-11-05", "2025-03-26", "2025-06-18"];
 
 /** Handle one JSON-RPC message. Returns a response object, or null for notifications. */
