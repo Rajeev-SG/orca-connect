@@ -48,7 +48,7 @@ orca status --json
 curl -fsSL https://raw.githubusercontent.com/Rajeev-SG/orca-connect/main/install.sh | sh
 ```
 
-This puts the connector in `~/.orca-connect`. It needs no admin rights and changes nothing else. If `curl | sh` is blocked in your environment, clone the repo and run `ORCA_CONNECT_SRC=<the clone> sh install.sh` instead.
+This puts the connector in `~/.orca-connect`. It needs no admin rights and changes nothing else. If `curl | sh` is blocked in your environment, use `npx -y orca-connect install` (same result), or clone the repo and run `ORCA_CONNECT_SRC=<the clone> sh install.sh`.
 
 Below, `$OC` stands for `node $HOME/.orca-connect/app/bin/orca-connect.js`. Shell variables often do not survive between your commands, so write the full command out each time if yours do not. (`install` also adds a shortcut `~/.local/bin/orca-connect`, but it is not on PATH by default, so use the full command.)
 

@@ -1,6 +1,6 @@
 # Releasing (publish checklist)
 
-Nothing here has been run. Each step publishes something public and **needs the owner's explicit approval**.
+**Status: 0.1.0 is published** to npm (https://www.npmjs.com/package/orca-connect) and the MCP Registry (`io.github.Rajeev-SG/orca-connect`), 2026-12-19, with the owner's approval. For the next version, repeat sections 0 to 2; each publish **needs the owner's explicit approval**.
 Not an Orca plugin: Orca plugins cannot start processes or open ports, and a plugin's `mcpServers` gives MCP servers *to* agents Orca launches, the opposite of what this project does.
 
 Names: npm package `orca-connect` (free when checked, 2026-12-19), registry name `io.github.Rajeev-SG/orca-connect` (must equal `mcpName` in `package.json`).
@@ -17,15 +17,15 @@ npm pack --pack-destination /tmp/oc && npx -y --package=/tmp/oc/orca-connect-<ve
 
 To release a new version, change the version in `package.json`, `server.json` (twice: top level and `packages[0]`) and commit; the test fails if they differ.
 
-## 1. Publish to npm (owner approves)
+## 1. Publish to npm (owner approves) — done for 0.1.0
 
 ```sh
-npm login                              # owner signs in (password / 2FA)
-npm publish                            # public access is set in package.json
+npm login --auth-type=web              # owner signs in; security-key touch in the browser
+npm publish --access public            # asks for a second security-key touch (open the printed auth URL)
 npx -y orca-connect --help             # check it installs from the registry
 ```
 
-## 2. Publish to the MCP Registry (owner approves, after step 1)
+## 2. Publish to the MCP Registry (owner approves, after step 1) — done for 0.1.0
 
 The registry checks that the npm package carries the matching `mcpName`, so npm comes first.
 
@@ -37,5 +37,5 @@ curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=orca-connect
 
 ## 3. After publishing
 
-- Add `npx -y orca-connect` as the install path in `AGENT_SETUP.md` (then `node scripts/sync-docs.mjs`), keeping the curl installer as a fallback.
+- Notes from 0.1.0: a brand-new npm package first shows a `0.0.0-stage` placeholder for a few minutes before the real version and its tarball appear; wait for `curl -I https://registry.npmjs.org/orca-connect/-/orca-connect-<version>.tgz` to return 200 before `mcp-publisher publish`.
 - Tag the release: `git tag v<version> && git push --tags`.
