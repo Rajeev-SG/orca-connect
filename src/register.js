@@ -11,10 +11,17 @@ export const SERVER_NAME = "orca-connect";
 export const cliPath = () => fileURLToPath(new URL("../bin/orca-connect.js", import.meta.url));
 
 /** The command an MCP client should launch. Absolute paths, because GUI apps do not inherit your shell PATH. */
+/** A Homebrew Cellar path breaks on `brew upgrade`; prefer the stable symlink next to it. */
+export function stableNode(p = process.execPath) {
+  const m = /^(.*)\/Cellar\/node[^/]*\/[^/]+\/bin\/node$/.exec(p);
+  const alt = m && `${m[1]}/bin/node`;
+  return alt && existsSync(alt) ? alt : p;
+}
+
 export function serverCommand({ readOnly = false, env = process.env } = {}) {
   const orca = findOrca(env);
   return {
-    command: process.execPath,
+    command: stableNode(),
     args: [cliPath(), "mcp", ...(readOnly ? ["--read-only"] : [])],
     env: orca ? { ORCA_BIN: orca } : {},
   };

@@ -50,11 +50,7 @@ curl -fsSL https://raw.githubusercontent.com/Rajeev-SG/orca-connect/main/install
 
 This puts the connector in `~/.orca-connect`. It needs no admin rights and changes nothing else. If `curl | sh` is blocked in your environment, clone the repo and run `ORCA_CONNECT_SRC=<the clone> sh install.sh` instead.
 
-Set a shortcut for the rest of this page:
-
-```sh
-OC="node $HOME/.orca-connect/app/bin/orca-connect.js"
-```
+Below, `$OC` stands for `node $HOME/.orca-connect/app/bin/orca-connect.js`. Shell variables often do not survive between your commands, so write the full command out each time if yours do not.
 
 ## Step 3. Check it can see Orca
 
@@ -76,7 +72,7 @@ If it says 0 bots: **PERSON** — say: *"I can reach Orca but it has no bots yet
 
 ## Step 4. Register with the AI app (Local path)
 
-Ask the person this one question, in these words, if they have not already said: *"Should your AI only be able to look at your bots and read their chats (safe, recommended), or also send messages to them? I'll pick look-only unless you tell me otherwise."*
+Ask the person this one question, in these words, once (if they do not answer or have already said, use look-only): *"Should your AI only be able to look at your bots and read their chats (safe, recommended), or also send messages to them? I'll pick look-only unless you tell me otherwise."*
 
 Use `--read-only` unless they asked for more. Replace `<client>` with the one you are running in (or the one they use):
 
@@ -86,9 +82,9 @@ $OC register claude-desktop --read-only   # Claude Desktop app
 $OC register codex --read-only            # Codex CLI
 ```
 
-If you are not sure which apps they have, register the one you are running in. If you are an app that cannot run shell commands, use `--print` to get the exact text to add, and tell the person where to put it.
+If you are not sure which apps they have, register the one you are running in. (If Claude Desktop is not installed yet, `register claude-desktop` still writes its settings file, but tell the person it only takes effect once they install and open Claude Desktop.) If you are an app that cannot run shell commands, use `--print` to get the exact text to add, and tell the person where to put it.
 
-The command prints `NEEDS THE PERSON` when the app must restart.
+Confirm it took: `claude mcp list` or `codex mcp list` should show `orca-connect`. The command prints `NEEDS THE PERSON` when the app must restart.
 
 ## Step 5. Make the person's AI app pick it up
 

@@ -22,7 +22,7 @@ if [ -n "${ORCA_CONNECT_SRC:-}" ]; then
 else
   command -v curl >/dev/null 2>&1 || die "curl is required."
   command -v tar >/dev/null 2>&1 || die "tar is required."
-  curl -fsSL "https://github.com/$REPO/archive/refs/heads/$REF.tar.gz" | tar -xz -C "$tmp" || die "Could not download $REPO ($REF). Check your internet connection."
+  curl -fsSL "${ORCA_CONNECT_TARBALL_URL:-https://github.com/$REPO/archive/refs/heads/$REF.tar.gz}" | tar -xz -C "$tmp" || die "Could not download $REPO ($REF). Check your internet connection."
   src="$(find "$tmp" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
 fi
 
