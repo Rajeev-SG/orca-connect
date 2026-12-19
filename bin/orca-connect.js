@@ -98,7 +98,7 @@ function install() {
   const dest = join(installDir(), "app");
   if (src !== dest) {
     mkdirSync(dest, { recursive: true });
-    for (const f of ["bin", "src", "package.json", "LICENSE", "README.md", "AGENT_SETUP.md", "llms.txt"]) if (existsSync(join(src, f))) cpSync(join(src, f), join(dest, f), { recursive: true });
+    for (const f of ["bin", "src", "package.json", "SECURITY.md", "LICENSE", "README.md", "AGENT_SETUP.md", "llms.txt"]) if (existsSync(join(src, f))) cpSync(join(src, f), join(dest, f), { recursive: true });
   }
   const bindir = join(process.env.HOME || homedir(), ".local/bin");
   mkdirSync(bindir, { recursive: true });
@@ -163,6 +163,13 @@ else if (cmd === "token") {
   out(v.show ? readFileSync(p, "utf8").trim() : `Token saved at ${p} (only you can read it). Use --show to print it.`);
 }
 else if (cmd === "register") {
+  // Running from the temporary npx cache? Install first so the client config points at a stable path.
+  if (/[\\/]_npx[\\/]/.test(fileURLToPath(import.meta.url))) {
+    install();
+    const stable = join(installDir(), "app/bin/orca-connect.js");
+    const r2 = spawnSync(process.execPath, [stable, ...process.argv.slice(2)], { stdio: "inherit" });
+    process.exit(r2.status ?? 1);
+  }
   const r = register(arg, { readOnly, print: v.print });
   out(r.message);
   if (r.needsPerson) out(`NEEDS THE PERSON: ${r.needsPerson}`);

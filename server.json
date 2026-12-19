@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Rajeev-SG/orca-connect",
+  "title": "orca-connect",
+  "description": "Unofficial connector: lets AI agents read and message your Orca bots via the Orca CLI.",
+  "websiteUrl": "https://rajeev-sg.github.io/orca-connect/",
+  "repository": {
+    "url": "https://github.com/Rajeev-SG/orca-connect",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "orca-connect",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        { "type": "positional", "value": "mcp" },
+        {
+          "type": "named",
+          "name": "--read-only",
+          "description": "Hide and refuse the tools that change things (orca_bot_ask, orca_automations_run). Recommended for first-time use.",
+          "isRequired": false
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "ORCA_BIN",
+          "description": "Full path to the `orca` command, if it is not on PATH. Found automatically when left empty.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

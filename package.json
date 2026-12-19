@@ -1,12 +1,45 @@
 {
   "name": "orca-connect",
-  "version": "1.0.0",
+  "version": "0.1.0",
+  "mcpName": "io.github.Rajeev-SG/orca-connect",
   "description": "Unofficial community MCP connector that lets AI agents (Claude, Codex...) talk to your Orca bots through the local Orca CLI.",
   "type": "module",
   "license": "MIT",
-  "bin": { "orca-connect": "bin/orca-connect.js" },
-  "engines": { "node": ">=18" },
-  "files": ["bin", "src", "AGENT_SETUP.md", "llms.txt", "LICENSE", "README.md"],
+  "author": "orca-connect contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rajeev-SG/orca-connect.git"
+  },
+  "homepage": "https://rajeev-sg.github.io/orca-connect/",
+  "bugs": {
+    "url": "https://github.com/Rajeev-SG/orca-connect/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "orca",
+    "claude",
+    "codex",
+    "ai-agents"
+  ],
+  "bin": {
+    "orca-connect": "bin/orca-connect.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "AGENT_SETUP.md",
+    "llms.txt",
+    "SECURITY.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
     "lint": "node scripts/lint.mjs",

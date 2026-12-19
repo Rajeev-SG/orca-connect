@@ -131,6 +131,10 @@ node scripts/site-check.mjs http://localhost:8765/ out   # Playwright site check
 
 Tests use a fake `orca` CLI with dummy bots (`test/fixtures/fake-orca.mjs`), so they never touch real data.
 
+## Releasing
+
+npm and MCP Registry publishing is prepared but not done; see [RELEASING.md](RELEASING.md). It is a standalone MCP server, not an Orca plugin.
+
 ## Licence
 
 MIT. Not affiliated with the Orca team.
